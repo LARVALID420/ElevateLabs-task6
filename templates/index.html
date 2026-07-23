@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero" id="about">
+    <div class="hero-bg-text">DEV</div>
+    <div class="hero-content">
+        <p class="hero-greeting">Hello, world. I'm</p>
+        <h1 class="hero-name">{{ info.name }}</h1>
+        <h2 class="hero-title">{{ info.title }}</h2>
+        <p class="hero-bio">{{ info.bio }}</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('index') }}#projects" class="btn-primary">View My Work</a>
+            <a href="{{ url_for('contact') }}" class="btn-outline">Get In Touch</a>
+        </div>
+    </div>
+    <div class="hero-scroll-indicator">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section class="section" id="projects">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Portfolio</span>
+            <h2 class="section-title">Selected Work</h2>
+        </div>
+        <div class="projects-grid">
+            {% for project in info.projects %}
+            <div class="project-card" style="animation-delay: {{ loop.index0 * 0.1 }}s">
+                <div class="project-number">0{{ loop.index }}</div>
+                <h3 class="project-name">{{ project.name }}</h3>
+                <p class="project-desc">{{ project.desc }}</p>
+                <div class="project-tech">
+                    {% for tech in project.tech %}
+                    <span class="tech-tag">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+                <a href="{{ project.link }}" class="project-link">View Project →</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="section section-dark" id="skills">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag light">Expertise</span>
+            <h2 class="section-title light">Skills & Tools</h2>
+        </div>
+        <div class="skills-grid">
+            {% for skill in info.skills %}
+            <div class="skill-item">
+                <span class="skill-dot"></span>
+                {{ skill }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
