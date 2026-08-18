@@ -32,8 +32,8 @@
             {% for project in info.projects %}
             <div class="project-card" style="animation-delay: {{ loop.index0 * 0.1 }}s">
                 <div class="project-number">0{{ loop.index }}</div>
-                <h3 class="project-name">{{ project.name }}</h3>
-                <p class="project-desc">{{ project.desc }}</p>
+                <h3 class="project-name">{{ project.title }}</h3>
+                <p class="project-desc">{{ project.description }}</p>
                 <div class="project-tech">
                     {% for tech in project.tech %}
                     <span class="tech-tag">{{ tech }}</span>

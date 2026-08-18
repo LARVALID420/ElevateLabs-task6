@@ -1,51 +1,76 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+import json
+import os
+import re
+import secrets
+from datetime import datetime, timezone
+from pathlib import Path
+
+from flask import Flask, flash, redirect, render_template, request, url_for
+from flask_wtf import CSRFProtect
 
 app = Flask(__name__)
-app.secret_key = 'portfolio_secret_key_2024'
+app.secret_key = os.environ.get('SECRET_KEY', secrets.token_hex(32))
+csrf = CSRFProtect(app)
+
+MESSAGES_FILE = Path(__file__).parent / 'messages.jsonl'
+EMAIL_RE = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
 
 personal_info = {
     "name": "Kishan Jagadish",
-    "title": "Full-Stack Developer & Creative Technologist",
-    "bio": "I build beautiful, functional web experiences. Passionate about clean code, thoughtful design, and solving real-world problems with technology.",
+    "title": "Python Developer & BCA Student",
+    "bio": "Python developer with working knowledge of C# and C++, and four years of hands-on experience managing stock portfolios. Combines a builder's coding background (automation, data pipelines) with practical, real-money market exposure, drawn to roles at the intersection of finance and technology.",
     "email": "kj.kishan.j@gmail.com",
     "github": "https://github.com/LARVALID420",
     "linkedin": "https://linkedin.com/in/kj-kishan-j",
-    "skills": ["Python", "Flask", "JavaScript", "React", "HTML/CSS", "SQL", "Git", "REST APIs"],
+    "skills": ["Python", "C#", "C++", "NumPy & Pandas", "AWS & Azure", "DSA", "OOP", "HTML/CSS/JavaScript"],
     "projects": [
         {
-            "title": "E-Commerce Platform",
-            "description": "A full-stack online store with cart, payments, and admin dashboard.",
-            "tech": ["Python", "Flask", "PostgreSQL", "Stripe"],
-            "link": "#"
+            "title": "MarketPulse: Stock Data Pipeline & Anomaly Report Generator",
+            "description": "Automated Python pipeline that ingests historical stock data, detects statistical price/volume anomalies (rolling 30-day mean/std deviation), and auto-generates Markdown reports with embedded charts.",
+            "tech": ["Python", "Pandas", "NumPy"],
+            "link": "https://github.com/LARVALID420/MarketPulse"
         },
         {
-            "title": "Weather Dashboard",
-            "description": "Real-time weather app using OpenWeatherMap API with beautiful visualizations.",
-            "tech": ["JavaScript", "Chart.js", "REST API"],
-            "link": "#"
+            "title": "ByteBoard",
+            "description": "Blog platform built for Christ University students to share technical knowledge and resources.",
+            "tech": ["DynamoDB", "Cognito", "Lambda", "Serverless"],
+            "link": "https://thebyteboard-csbyc.blog"
         },
         {
-            "title": "Task Manager App",
-            "description": "Collaborative task management tool with real-time updates and team features.",
-            "tech": ["React", "Node.js", "Socket.io", "MongoDB"],
-            "link": "#"
+            "title": "WasteWise",
+            "description": "Grid-based simulation prototype for waste collection, with a shortest-distance routing algorithm and a Tailwind CSS front end.",
+            "tech": ["Python", "Tailwind CSS"],
+            "link": "https://github.com/LARVALID420/WasteWise"
         }
     ]
 }
 
-messages = []
+
+def save_message(name, email, message):
+    entry = {
+        'name': name,
+        'email': email,
+        'message': message,
+        'submitted_at': datetime.now(timezone.utc).isoformat(),
+    }
+    with MESSAGES_FILE.open('a', encoding='utf-8') as f:
+        f.write(json.dumps(entry) + '\n')
+
 
 @app.route('/')
 def index():
     return render_template('index.html', info=personal_info)
 
+
 @app.route('/about')
 def about():
-    return render_template('about.html', info=personal_info)
+    return redirect(url_for('index') + '#about')
+
 
 @app.route('/projects')
 def projects():
-    return render_template('projects.html', info=personal_info)
+    return redirect(url_for('index') + '#projects')
+
 
 @app.route('/contact', methods=['GET', 'POST'])
 def contact():
@@ -55,11 +80,14 @@ def contact():
         message = request.form.get('message', '').strip()
         if not name or not email or not message:
             flash('Please fill in all fields.', 'error')
+        elif not EMAIL_RE.match(email):
+            flash('Please enter a valid email address.', 'error')
         else:
-            messages.append({'name': name, 'email': email, 'message': message})
+            save_message(name, email, message)
             flash(f"Thanks {name}! Your message has been received.", 'success')
             return redirect(url_for('contact'))
     return render_template('contact.html', info=personal_info)
 
+
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=os.environ.get('FLASK_DEBUG', '1') == '1')

@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+messages.jsonl
+.ruff_cache/
+.pytest_cache/
+Kishan_J_Resume_DEShaw.docx

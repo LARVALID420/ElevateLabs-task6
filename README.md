@@ -30,13 +30,8 @@ portfolio/
         └── style.css
 ```
 
-> ⚠️ Note: `app.py` also defines `/about` and `/projects` routes, but their
-> templates (`about.html`, `projects.html`) aren't included in this repo, so
-> those two routes will throw a `TemplateNotFound` error if visited. Stick to
-> `/` and `/contact`, or add the missing templates before using them.
-> `base.html` also links to `static/js/main.js`, which isn't included either —
-> harmless (the page still loads), but the browser console will show a 404
-> for it.
+> `/about` and `/projects` redirect to the matching `#about` / `#projects`
+> section on the home page rather than rendering separate pages.
 
 ---
 
@@ -44,8 +39,8 @@ portfolio/
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/YOUR_USERNAME/flask-portfolio.git
-cd flask-portfolio
+git clone https://github.com/LARVALID420/ElevateLabs-task6.git
+cd ElevateLabs-task6
 
 # 2. Create a virtual environment
 python3 -m venv venv         # On Windows: py -m venv venv
