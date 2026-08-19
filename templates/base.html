@@ -3,29 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{{ info.name }}{% endblock %}</title>
+    <meta name="description" content="{{ info.name }} — {{ info.title }}. {{ info.bio }}">
+    <meta name="theme-color" content="#000000">
+    <title>{% block title %}{{ info.name }} — {{ info.title }}{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000000'/%3E%3Ctext x='50' y='68' font-family='monospace' font-size='60' font-weight='800' fill='%2339ff7a' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="{{ url_for('index') }}" class="nav-logo">{{ info.name.split()[0] }}<span>.</span></a>
-        <ul class="nav-links">
-            <li><a href="{{ url_for('index') }}#about">About</a></li>
-            <li><a href="{{ url_for('index') }}#projects">Projects</a></li>
-            <li><a href="{{ url_for('index') }}#skills">Skills</a></li>
-            <li><a href="{{ url_for('contact') }}" class="nav-cta">Contact</a></li>
-        </ul>
-    </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="crt" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
 
-    <main>
-        {% block content %}{% endblock %}
-    </main>
+    <div class="terminal">
+        <div class="tbar" id="navbar">
+            <div class="tbar-left">
+                <span class="tl-dot tl-red" aria-hidden="true"></span>
+                <span class="tl-dot tl-amber" aria-hidden="true"></span>
+                <span class="tl-dot tl-green" aria-hidden="true"></span>
+                <span class="tbar-path">
+                    <span class="tbar-user">{{ info.handle }}</span>@portfolio: <span class="tbar-cwd">~/dev</span>
+                </span>
+            </div>
+            <nav class="tbar-nav" aria-label="Primary">
+                <a href="{{ url_for('index') }}#projects">~/work</a>
+                <a href="{{ url_for('index') }}#skills">~/stack</a>
+                <a href="{{ url_for('contact') }}">~/contact</a>
+            </nav>
+            <div class="tbar-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>available for work</span>
+            </div>
+        </div>
 
-    <footer>
-        <p>&copy; 2025 {{ info.name }} &mdash; Built with Flask &amp; ❤️</p>
-    </footer>
+        <main id="main">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="tfooter">
+            <p class="footer-echo">
+                <span class="cmd-sigil">$</span> echo "(c) 2026 {{ info.name }} - built with Flask, shipped from Bengaluru"<span class="cursor-block" aria-hidden="true"></span>
+            </p>
+            <p class="footer-git" aria-hidden="true">main - last deploy: Aug 2026 · uptime 99.98%</p>
+        </footer>
+    </div>
+
+    <span id="copyStatus" class="sr-only" role="status" aria-live="polite"></span>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>

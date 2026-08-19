@@ -17,8 +17,31 @@ def client(tmp_path, monkeypatch):
 def test_index_renders_project_fields(client):
     resp = client.get('/')
     assert resp.status_code == 200
-    assert b'MarketPulse' in resp.data
+    assert b'marketpulse' in resp.data
+    assert b'proj-slash">/</span>' in resp.data
     assert b'Automated Python pipeline' in resp.data
+
+
+def test_index_renders_neofetch_identity(client):
+    resp = client.get('/')
+    assert b'kishan@portfolio' in resp.data
+    assert b'open to internships' in resp.data
+
+
+def test_index_renders_skill_meters(client):
+    resp = client.get('/')
+    assert b'role="progressbar"' in resp.data
+    assert b'aria-valuenow="90"' in resp.data  # Python
+
+
+def test_contact_form_still_has_csrf_token(client):
+    # guards the redesign against dropping the hidden CSRF input
+    app_module.app.config['WTF_CSRF_ENABLED'] = True
+    try:
+        resp = client.get('/contact')
+        assert b'name="csrf_token"' in resp.data
+    finally:
+        app_module.app.config['WTF_CSRF_ENABLED'] = False
 
 
 def test_about_redirects_to_home_anchor(client):

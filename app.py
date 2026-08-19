@@ -17,32 +17,96 @@ EMAIL_RE = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
 
 personal_info = {
     "name": "Kishan Jagadish",
+    "handle": "kishan",
     "title": "Python Developer & BCA Student",
-    "bio": "Python developer with working knowledge of C# and C++, and four years of hands-on experience managing stock portfolios. Combines a builder's coding background (automation, data pipelines) with practical, real-money market exposure, drawn to roles at the intersection of finance and technology.",
+    "role_line": "Python developer & BCA student, building automation and data pipelines",
+    "bio": (
+        "I build automation, data pipelines, and finance-adjacent tools in Python. "
+        "Four years managing real-money stock portfolios taught me to care about "
+        "correct numbers; a builder's background taught me to ship. Currently deep in "
+        "market data tooling and cloud fundamentals."
+    ),
     "email": "kj.kishan.j@gmail.com",
     "github": "https://github.com/LARVALID420",
     "linkedin": "https://linkedin.com/in/kj-kishan-j",
-    "skills": ["Python", "C#", "C++", "NumPy & Pandas", "AWS & Azure", "DSA", "OOP", "HTML/CSS/JavaScript"],
+    "location": "Bengaluru, KA",
+
+    "meta_checks": [
+        "based in Bengaluru (UTC+5:30)",
+        "BCA '25-'29 at CHRIST (Deemed to be University)",
+        "open to internships & freelance",
+    ],
+
+    "neofetch": [
+        {"key": "OS",     "value": "Human v1.0 (student build)"},
+        {"key": "Host",   "value": "Bengaluru, KA (UTC+5:30)"},
+        {"key": "Role",   "value": "Python Developer / BCA Student"},
+        {"key": "Uptime", "value": "BCA '25-'29 - 4 yrs portfolio mgmt"},
+        {"key": "Shell",  "value": "VS Code - git - venv"},
+        {"key": "Stack",  "value": "Python - C# - C++ - Pandas - AWS"},
+        {"key": "Focus",  "value": "finance x automation, data pipelines"},
+        {"key": "Status", "value": "open to internships", "accent": True},
+    ],
+
+    "skills": [
+        {"name": "Python",           "level": 90},
+        {"name": "OOP",              "level": 82},
+        {"name": "DSA",              "level": 78},
+        {"name": "HTML/CSS/JS",      "level": 75},
+        {"name": "AWS & Azure",      "level": 65},
+        {"name": "C++",              "level": 60},
+        {"name": "C#",               "level": 58},
+        {"name": "NumPy & Pandas",   "level": 55},
+    ],
+
     "projects": [
         {
-            "title": "MarketPulse: Stock Data Pipeline & Anomaly Report Generator",
-            "description": "Automated Python pipeline that ingests historical stock data, detects statistical price/volume anomalies (rolling 30-day mean/std deviation), and auto-generates Markdown reports with embedded charts.",
-            "tech": ["Python", "Pandas", "NumPy"],
-            "link": "https://github.com/LARVALID420/MarketPulse"
+            "slug": "marketpulse",
+            "title": "MarketPulse",
+            "description": (
+                "Automated Python pipeline that ingests historical stock data, detects "
+                "price/volume anomalies with a rolling 30-day mean and standard "
+                "deviation, and auto-generates Markdown reports with embedded charts."
+            ),
+            "tech": ["Python", "Pandas", "NumPy", "Matplotlib"],
+            "highlight_tag": "open source",
+            "perms": "-rwxr-xr-x",
+            "size": "4.2K",
+            "modified": "Jan 2026",
+            "link": "https://github.com/LARVALID420/MarketPulse",
+            "source": "https://github.com/LARVALID420/MarketPulse",
         },
         {
+            "slug": "byteboard",
             "title": "ByteBoard",
-            "description": "Blog platform built for Christ University students to share technical knowledge and resources.",
+            "description": (
+                "Blog platform built for Christ University students to share technical "
+                "knowledge and resources. Led a dev team of 12+ to launch and maintain it."
+            ),
             "tech": ["DynamoDB", "Cognito", "Lambda", "Serverless"],
-            "link": "https://thebyteboard-csbyc.blog"
+            "highlight_tag": "live",
+            "perms": "-rwxr-xr-x",
+            "size": "8.7K",
+            "modified": "Nov 2025",
+            "link": "https://thebyteboard-csbyc.blog",
+            "source": None,
         },
         {
+            "slug": "wastewise",
             "title": "WasteWise",
-            "description": "Grid-based simulation prototype for waste collection, with a shortest-distance routing algorithm and a Tailwind CSS front end.",
-            "tech": ["Python", "Tailwind CSS"],
-            "link": "https://github.com/LARVALID420/WasteWise"
-        }
-    ]
+            "description": (
+                "Grid-based simulation prototype for municipal waste collection, with a "
+                "shortest-distance routing algorithm and a cyberpunk Tailwind front end."
+            ),
+            "tech": ["Python", "Tailwind CSS", "Algorithms"],
+            "highlight_tag": "prototype",
+            "perms": "-rwxr-xr-x",
+            "size": "3.1K",
+            "modified": "Aug 2025",
+            "link": "https://github.com/LARVALID420/WasteWise",
+            "source": "https://github.com/LARVALID420/WasteWise",
+        },
+    ],
 }
 
 

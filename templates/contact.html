@@ -3,58 +3,70 @@
 {% block title %}Contact — {{ info.name }}{% endblock %}
 
 {% block content %}
-<section class="contact-hero">
-    <div class="container">
-        <span class="section-tag">Let's Talk</span>
-        <h1 class="contact-title">Get In<br><em>Touch</em></h1>
-        <p class="contact-sub">Have a project in mind or just want to say hello? I'd love to hear from you.</p>
-    </div>
+<section class="contact-hero container">
+    <p class="cmd">
+        <span class="cmd-user">{{ info.handle }}</span><span class="cmd-path">~/dev</span>
+        <span class="cmd-sigil">$</span>
+        <span class="cmd-text">./contact --hire</span>
+    </p>
+    <h1 class="contact-title">Let's build <span class="hl">something together.</span></h1>
+    <p class="contact-sub">Have a project in mind or just want to say hello? I'd love to hear from you.</p>
 </section>
 
-<section class="contact-section">
-    <div class="container contact-grid">
+<hr class="rule">
 
-        <div class="contact-info">
-            <h3>Contact Details</h3>
-            <div class="contact-detail">
-                <span class="detail-label">Email</span>
-                <a href="mailto:{{ info.email }}">{{ info.email }}</a>
+<section class="contact-section container">
+    <div class="contact-grid">
+
+        <div class="reveal">
+            <button type="button" class="cmd-box" id="copyEmailBtn" data-copy="{{ info.email }}" aria-label="Copy email address">
+                <span class="cb-sigil">$</span> mail {{ info.email }}<span class="cursor-block" aria-hidden="true"></span>
+                <span class="cb-copied" id="copyFeedback"></span>
+            </button>
+
+            <div class="contact-details">
+                <div class="detail-row">
+                    <span class="detail-key">email</span><span class="detail-sep">&rarr;</span><a href="mailto:{{ info.email }}">{{ info.email }}</a>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">github</span><span class="detail-sep">&rarr;</span><a href="{{ info.github }}" target="_blank" rel="noopener">{{ info.github.replace('https://', '') }}</a>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">linkedin</span><span class="detail-sep">&rarr;</span><a href="{{ info.linkedin }}" target="_blank" rel="noopener">{{ info.linkedin.replace('https://', '') }}</a>
+                </div>
             </div>
-            <div class="contact-detail">
-                <span class="detail-label">GitHub</span>
-                <a href="{{ info.github }}" target="_blank">{{ info.github.replace('https://', '') }}</a>
-            </div>
-            <div class="contact-detail">
-                <span class="detail-label">LinkedIn</span>
-                <a href="{{ info.linkedin }}" target="_blank">{{ info.linkedin.replace('https://', '') }}</a>
+
+            <div class="social-pills">
+                <a href="{{ info.github }}" class="social-pill" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">&rarr;</span>github</a>
+                <a href="{{ info.linkedin }}" class="social-pill" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">&rarr;</span>linkedin</a>
+                <a href="mailto:{{ info.email }}" class="social-pill"><span class="arrow" aria-hidden="true">&rarr;</span>email</a>
             </div>
         </div>
 
-        <div class="contact-form-wrapper">
+        <div class="reveal">
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
                     {% for category, message in messages %}
-                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                    <div class="flash flash-{{ category }}" role="status">{{ message }}</div>
                     {% endfor %}
                 {% endif %}
             {% endwith %}
 
-            <!-- POST method sends form data securely to the /contact route -->
             <form class="contact-form" action="{{ url_for('contact') }}" method="POST">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="form-group">
-                    <label for="name">Your Name</label>
+                    <label for="name"><span class="label-sigil">&gt;</span>your name</label>
                     <input type="text" id="name" name="name" placeholder="Jane Doe" required>
                 </div>
                 <div class="form-group">
-                    <label for="email">Email Address</label>
+                    <label for="email"><span class="label-sigil">&gt;</span>email address</label>
                     <input type="email" id="email" name="email" placeholder="jane@example.com" required>
                 </div>
                 <div class="form-group">
-                    <label for="message">Message</label>
+                    <label for="message"><span class="label-sigil">&gt;</span>message</label>
                     <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
                 </div>
-                <button type="submit" class="btn-primary full-width">Send Message →</button>
+                <button type="submit" class="btn-primary full-width">$ send --message &rarr;</button>
             </form>
         </div>
 
