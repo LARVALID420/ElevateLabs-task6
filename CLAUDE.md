@@ -21,6 +21,14 @@ There is no `flask run` entrypoint — always run via `python app.py`. Debug mod
 - Contact form submissions are validated server-side (required fields + email regex), CSRF-protected via Flask-WTF, and appended as JSON lines to `messages.jsonl` at the repo root (gitignored, created on first submission).
 - `index.html`'s project cards read `project.title` / `project.description` — match these field names if you add projects to `personal_info["projects"]` in `app.py`.
 
+## Branches
+
+`main` has the dark-editorial gold theme (Playfair Display + DM Sans). There is also a
+`Terminal` branch on the `origin` remote with a full retro CRT phosphor-green terminal
+redesign (different `personal_info` shape, different templates/CSS/JS) — it was rejected
+by the user and never merged. Don't pull styling or data-model ideas from it into `main`
+without being asked; treat it as an archived alternative, not work-in-progress.
+
 ## Testing / linting
 
 ```bash
